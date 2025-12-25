@@ -1,4 +1,5 @@
 import { createInterface } from "node:readline";
+import { getCommands } from "./command.js";
 
 export function cleanInput(input: string): string[] {
   const arr = input.trim().toLowerCase().split(" ");
@@ -14,17 +15,26 @@ export function startREPL() {
     prompt: "pokedex > "
   })
 
+  console.log("Welcome to the Pokedex!");
   rl.prompt();
 
   rl.on("line", (input) => {
-    const cleanedInput = cleanInput(input);
+    const commands = getCommands();
 
-    if (!cleanedInput.length) {
-      rl.prompt();
-      return;
+    switch (input) {
+      case "exit":
+        commands[input].callback(commands);
+        break;
+
+      case "help":
+        commands[input].callback(commands);
+        break;
+
+      default:
+        console.log("Unknown command")
+        break;
     }
 
-    console.log("Your command was:", cleanedInput[0]);
     rl.prompt();
   })
 }
