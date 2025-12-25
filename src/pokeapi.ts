@@ -25,8 +25,8 @@ export class PokeAPI {
     return result;
   }
 
-  async fetchLocation(locationName?: string): Promise<Location> {
-    const url = locationName ?? `${PokeAPI.baseURL}/location`;
+  async fetchLocation(locationName: string): Promise<Location> {
+    const url = `${PokeAPI.baseURL}/location-area/${locationName}`;
 
     const cached = this.#cache.get(url);
     if (cached) {
@@ -38,8 +38,8 @@ export class PokeAPI {
       throw new Error(`Response status: ${response.status}`);
     }
     const result = await response.json();
-    this.#cache.add<Location>(url, result);
-    return result;
+    this.#cache.add<Location>(url, result.pokemon_encounters);
+    return result.pokemon_encounters;
   }
 }
 
@@ -54,11 +54,8 @@ export type ShallowLocations = {
 };
 
 export type Location = {
-  count: number,
-  next: string,
-  previous: string
-  results: {
+  pokemon: {
     name: string;
-    url: string
-  }[]
-};
+    url: string;
+  };
+}[];
