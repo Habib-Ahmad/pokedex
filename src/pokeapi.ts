@@ -41,6 +41,19 @@ export class PokeAPI {
     this.#cache.add<Location>(url, result.pokemon_encounters);
     return result.pokemon_encounters;
   }
+
+  async fetchPokemon(name: string): Promise<Pokemon> {
+    const url = `${PokeAPI.baseURL}/pokemon/${name}`;
+    const cached = this.#cache.get(url);
+    if (cached) {
+      return cached.val;
+    }
+
+    const response = await fetch(url);
+    const result = await response.json();
+    this.#cache.add<Pokemon>(url, result);
+    return result;
+  }
 }
 
 export type ShallowLocations = {
@@ -59,3 +72,25 @@ export type Location = {
     url: string;
   };
 }[];
+
+export type Pokemon = {
+  name: string;
+  base_experience: number;
+  weight: number;
+  height: number;
+  stats: {
+    base_stat: number;
+    effort: number;
+    stat: {
+      name: string;
+      url: string;
+    }
+  }[];
+  types: {
+    slot: number;
+    type: {
+      name: string;
+      url: string;
+    }
+  }[];
+}
