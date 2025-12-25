@@ -10,6 +10,7 @@ export async function commandCatch(state: State, ...args: string[]) {
 
   if (roll <= rate) {
     console.log(`${name} was caught!`);
+    console.log("You may now inspect it with the inspect command.");
     state.pokedex[name] = res;
   } else {
     console.log(`${name} escaped!`);
