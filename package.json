@@ -1,7 +1,7 @@
 {
   "name": "pokedex",
   "version": "1.0.0",
-  "description": "",
+  "description": "An interactive TypeScript REPL for exploring the PokéAPI, featuring caching and probability-based capture logic",
   "type": "module",
   "main": "index.js",
   "scripts": {
@@ -11,7 +11,7 @@
     "test": "vitest --run"
   },
   "keywords": [],
-  "author": "",
+  "author": "Ahmad Habib",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^25.0.3",
