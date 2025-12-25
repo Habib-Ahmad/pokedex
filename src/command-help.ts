@@ -1,10 +1,9 @@
-import type { CLICommand } from "./command";
+import { State } from "./state";
 
-export function commandHelp(commands: Record<string, CLICommand>) {
+export function commandHelp(state: State) {
+  const { commands } = state;
 
   Object.keys(commands).forEach((cmd, idx) => {
     console.log(`${idx + 1}. ${commands[cmd].name}: ${commands[cmd].description}`)
   });
-
-  console.log("This is the help message");
 };
