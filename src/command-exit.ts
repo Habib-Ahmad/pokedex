@@ -1,7 +1,7 @@
 import { State } from "./state";
 
-export function commandExit(state: State) {
+export async function commandExit(state: State) {
   console.log("Closing the Pokedex... Goodbye!");
   state.interface.close();
-  process.exit(0);
+  process.exit(0)
 };

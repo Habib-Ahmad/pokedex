@@ -1,6 +1,6 @@
 import { State } from "./state";
 
-export function commandHelp(state: State) {
+export async function commandHelp(state: State) {
   const { commands } = state;
 
   Object.keys(commands).forEach((cmd, idx) => {

@@ -6,12 +6,16 @@ export function cleanInput(input: string): string[] {
 }
 
 export function startREPL(state: State) {
-  state.interface.on("line", (input) => {
+  state.interface.on("line", async (input) => {
     const cleanedInput = cleanInput(input);
     const command = cleanedInput[0];
 
     if (command in state.commands) {
-      state.commands[command].callback(state);
+      try {
+        await state.commands[command].callback(state);
+      } catch (e: any) {
+        console.error(e.message);
+      }
     } else {
       console.log("Unknown command");
     }
